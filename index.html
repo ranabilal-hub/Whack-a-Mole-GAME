@@ -14,7 +14,7 @@
     <h1 class="logo">Whack-a-Mole</h1>
     <p class="tag">Someone is digging up the garden. Stop them.</p>
 
-    <div class="levels" id="levels" role="group" aria-label="Difficulty">
+    <div class="levels">
       <button class="lvl" data-level="easy"><b>Easy</b><small>40s, one mole</small></button>
       <button class="lvl on" data-level="medium"><b>Medium</b><small>30s, two moles</small></button>
       <button class="lvl" data-level="hard"><b>Hard</b><small>25s, two moles, fast</small></button>
@@ -23,7 +23,6 @@
     <p class="bestline">Your best on <span id="bestLevel">Medium</span>: <b id="bestStart">0</b></p>
 
     <button class="big" id="playBtn">Play</button>
-    <button class="themeBtn">Night mode</button>
 
     <section class="legend">
       <h2>What pops up</h2>
@@ -35,7 +34,6 @@
       </ul>
       <p class="note">Hit 5 in a row for double points, 10 in a row for triple. Tapping an empty hole breaks your combo.</p>
     </section>
-
   </main>
 
   <!-- ===== GAME SCREEN ===== -->
@@ -46,17 +44,13 @@
       <div class="stat">Combo <b id="combo">x1</b></div>
       <div class="stat">Best <b id="best">0</b></div>
     </div>
-    <div class="bar"><div id="barFill"></div></div>
+    <!-- the 9 holes are added here by script.js -->
     <div class="grid" id="grid"></div>
     <div class="row">
       <button id="pauseBtn">Pause</button>
-      <button id="soundBtn">Sound on</button>
-      <button class="themeBtn">Night mode</button>
       <button id="quitBtn">Menu</button>
     </div>
   </main>
-
-  <div class="overlay hidden" id="countdown"><div id="countNum">3</div></div>
 
   <!-- ===== GAME OVER ===== -->
   <div class="overlay hidden" id="gameOver">
@@ -64,11 +58,6 @@
       <h2 id="rank">Game over</h2>
       <p class="final"><b id="finalScore">0</b> points</p>
       <p id="feedback" class="badge"></p>
-      <div class="results">
-        <div><b id="rHits">0</b>whacks</div>
-        <div><b id="rAcc">0%</b>accuracy</div>
-        <div><b id="rCombo">0</b>best streak</div>
-      </div>
       <div class="row">
         <button class="big" id="playAgain">Play again</button>
         <button id="menuBtn">Menu</button>

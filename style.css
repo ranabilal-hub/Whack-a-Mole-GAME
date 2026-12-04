@@ -1,4 +1,4 @@
-/* Garden theme: sky, lawn, soil, thick cartoon outlines */
+/* Garden theme: colors are kept here so they are easy to change */
 :root {
   --ink: #2b1a0e;
   --sky: #a9e0ff;
@@ -14,6 +14,7 @@
 * { box-sizing: border-box; }
 .hidden { display: none !important; }
 
+/* Page: sky on top, striped lawn below, hammer as the mouse cursor */
 body {
   margin: 0;
   min-height: 100vh;
@@ -29,8 +30,7 @@ body {
   background-attachment: fixed;
   cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40'><text y='32' font-size='32'>🔨</text></svg>") 6 30, auto;
 }
-button, input { cursor: inherit; font-family: inherit; }
-button { cursor: pointer; }
+button { cursor: inherit; font-family: inherit; }
 
 /* Main card */
 .panel {
@@ -54,7 +54,6 @@ button { cursor: pointer; }
 }
 .tag { margin: 6px 0 14px; font-weight: 600; }
 h2 { margin: 18px 0 8px; font-size: 1.1rem; }
-h3 { margin: 12px 0 6px; font-size: 1rem; }
 
 /* Buttons */
 button {
@@ -67,19 +66,16 @@ button {
   border: 3px solid var(--ink);
   border-radius: 12px;
   box-shadow: 0 4px 0 var(--ink);
-  transition: transform 0.08s, box-shadow 0.08s;
 }
 button:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
-button:focus-visible, input:focus-visible { outline: 3px solid #1e88e5; outline-offset: 2px; }
 .big {
   font-size: 1.4rem;
   padding: 10px 40px;
   background: var(--carrot);
   color: #fff;
-  -webkit-text-stroke: 0.5px var(--ink);
 }
 
-/* Name input and level cards */
+/* Level buttons */
 .levels { display: flex; justify-content: center; gap: 4px; margin: 8px 0 12px; }
 .lvl { flex: 1; padding: 8px 4px; }
 .lvl b { display: block; }
@@ -89,7 +85,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid #1e88e5; outline-
 .bestline { margin: 4px 0 12px; font-weight: 600; }
 .bestline b { color: var(--carrot); font-size: 1.3rem; }
 
-/* Legend */
+/* "What pops up" list */
 .legend ul { list-style: none; margin: 0; padding: 0; text-align: left; }
 .legend li { display: flex; align-items: center; gap: 10px; padding: 4px 8px; font-weight: 600; }
 .legend em { margin-left: auto; font-style: normal; color: #7a3d00; }
@@ -97,14 +93,14 @@ button:focus-visible, input:focus-visible { outline: 3px solid #1e88e5; outline-
 .gold, .mole.gold { filter: sepia(1) saturate(5) hue-rotate(5deg) drop-shadow(0 0 6px var(--gold)); }
 .note { font-size: 0.85rem; margin: 8px 0 0; }
 
-/* Holes and moles */
+/* Holes and moles: the mole sits inside the hole and slides up when it has the "up" class */
 .hole {
-  position: relative;
   display: block;
   width: 100%;
   aspect-ratio: 1;
   padding: 0;
   margin: 0;
+  position: relative;
   overflow: hidden;
   border: 4px solid var(--ink);
   border-radius: 50%;
@@ -118,15 +114,14 @@ button:focus-visible, input:focus-visible { outline: 3px solid #1e88e5; outline-
   justify-content: center;
   align-items: center;
   font-size: clamp(2.2rem, 11vw, 3.6rem);
-  user-select: none;
   pointer-events: none;
   transform: translateY(105%);
   transition: transform 0.14s ease-out;
 }
 .mole.up { transform: translateY(0); }
 
-/* Game HUD */
-.hud { display: flex; gap: 6px; justify-content: center; }
+/* Score, time, combo, best */
+.hud { display: flex; gap: 6px; justify-content: center; margin-bottom: 12px; }
 .stat {
   flex: 1;
   padding: 6px 4px;
@@ -137,19 +132,8 @@ button:focus-visible, input:focus-visible { outline: 3px solid #1e88e5; outline-
   border-radius: 12px;
 }
 .stat b { display: block; font-size: 1.5rem; color: var(--carrot); line-height: 1.1; }
-#combo.hot { color: var(--bomb); }
 
-.bar {
-  height: 16px;
-  margin: 12px 0;
-  background: #fff;
-  border: 3px solid var(--ink);
-  border-radius: 20px;
-  overflow: hidden;
-}
-#barFill { height: 100%; width: 100%; background: var(--lawn); transition: width 1s linear, background 0.3s; }
-#barFill.low { background: var(--bomb); }
-
+/* 3 x 3 grid of holes */
 .grid {
   position: relative;
   display: grid;
@@ -176,21 +160,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid #1e88e5; outline-
 .cell { position: relative; }
 .row { display: flex; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
 
-/* Hammer swing, score popup, bomb shake */
-.hammer {
-  position: absolute;
-  left: 50%;
-  top: 8%;
-  font-size: 2.6rem;
-  pointer-events: none;
-  z-index: 3;
-  animation: swing 0.3s forwards;
-}
-@keyframes swing {
-  from { transform: translate(-50%, -30%) rotate(-70deg); opacity: 1; }
-  60%  { transform: translate(-50%, 10%) rotate(20deg); opacity: 1; }
-  to   { transform: translate(-50%, 10%) rotate(20deg); opacity: 0; }
-}
+/* Score text that floats up when you hit something */
 .popup {
   position: absolute;
   left: 50%;
@@ -211,14 +181,8 @@ button:focus-visible, input:focus-visible { outline: 3px solid #1e88e5; outline-
   from { transform: translate(-50%, 0); opacity: 1; }
   to   { transform: translate(-50%, -50px); opacity: 0; }
 }
-.shake { animation: shake 0.3s; }
-@keyframes shake {
-  0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-8px); }
-  75% { transform: translateX(8px); }
-}
 
-/* Overlays */
+/* Game over screen */
 .overlay {
   position: fixed;
   inset: 0;
@@ -228,20 +192,8 @@ button:focus-visible, input:focus-visible { outline: 3px solid #1e88e5; outline-
   align-items: center;
   background: rgba(43, 26, 14, 0.75);
 }
-#countNum {
-  font-size: 9rem;
-  font-weight: 700;
-  color: var(--gold);
-  -webkit-text-stroke: 4px var(--ink);
-  paint-order: stroke fill;
-  animation: pulse 0.7s;
-}
-@keyframes pulse { from { transform: scale(1.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-
 .box {
   width: min(92vw, 400px);
-  max-height: 92vh;
-  overflow-y: auto;
   padding: 22px;
   text-align: center;
   background: var(--cream);
@@ -253,43 +205,3 @@ button:focus-visible, input:focus-visible { outline: 3px solid #1e88e5; outline-
 .final { margin: 4px 0; font-size: 1.1rem; }
 .final b { font-size: 3rem; }
 .badge { min-height: 1.4em; margin: 0 0 8px; font-weight: 700; color: #7a3d00; }
-.results { display: flex; gap: 6px; }
-.results div { flex: 1; padding: 6px 2px; font-size: 0.75rem; background: #fff; border: 3px solid var(--ink); border-radius: 12px; }
-.results b { display: block; font-size: 1.3rem; color: var(--carrot); }
-
-@media (prefers-reduced-motion: reduce) {
-  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-}
-
-/* Sun and moon */
-body::before {
-  content: "☀️";
-  position: fixed;
-  top: 14px;
-  right: 20px;
-  z-index: -1;
-  font-size: 3.2rem;
-}
-body.night {
-  --sky: #16224d;
-  --lawn: #2f6e22;
-  --lawn-dark: #285e1c;
-  --cream: #efe2c2;
-}
-body.night::before { content: "🌙"; }
-
-/* Hit particles */
-.spark {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  z-index: 3;
-  font-size: 1.1rem;
-  pointer-events: none;
-  animation: fly 0.6s forwards;
-}
-@keyframes fly {
-  from { transform: translate(-50%, -50%); opacity: 1; }
-  to   { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))); opacity: 0; }
-}
-
